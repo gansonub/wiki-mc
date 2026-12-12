@@ -1,414 +1,214 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101810">
-<title>Wiki MC | La enciclopedia de Minecraft</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101810">
 
-<style>
-:root {
-  --bg: #101810;
-  --panel: #19251b;
-  --green: #55d66b;
-  --text: #f1f5ef;
-  --muted: #a6b4a5;
-  --border: #304532;
-}
+  <title>Wiki MC | La enciclopedia de Minecraft</title>
 
-* {
-  box-sizing: border-box;
-}
+  <!-- DISEÑO -->
+  <link rel="stylesheet" href="css/estilos.css">
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #152119;
-  border-bottom: 1px solid var(--border);
-  padding: 17px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: var(--green);
-}
-
-.logo span {
-  color: white;
-}
-
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: var(--text);
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: var(--green);
-}
-
-.hero {
-  text-align: center;
-  padding: 85px 20px 65px;
-  background:
-    linear-gradient(#101810dc, #101810f5),
-    url("https://images.unsplash.com/photo-1607513746994-51f730a44832?w=1600")
-    center/cover;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 65px);
-  margin: 0 0 15px;
-}
-
-.hero h1 span {
-  color: var(--green);
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.search {
-  max-width: 650px;
-  margin: 30px auto 0;
-  display: flex;
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.search input {
-  flex: 1;
-  min-width: 0;
-  padding: 17px;
-  border: none;
-  outline: none;
-  font-size: 16px;
-}
-
-.search button {
-  background: var(--green);
-  border: none;
-  padding: 0 23px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-main {
-  max-width: 1200px;
-  padding: 45px 22px;
-  margin: auto;
-}
-
-.section-title {
-  font-size: 27px;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  color: var(--muted);
-  margin-bottom: 28px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.category {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 24px;
-  text-decoration: none;
-  color: white;
-  transition: .2s;
-}
-
-.category:hover {
-  border-color: var(--green);
-  transform: translateY(-4px);
-}
-
-.category .emoji {
-  font-size: 35px;
-}
-
-.category h3 {
-  margin: 14px 0 9px;
-}
-
-.category p {
-  color: var(--muted);
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-.results {
-  margin-top: 55px;
-}
-
-.result-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.result {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 18px;
-  border-radius: 10px;
-}
-
-.result a {
-  color: var(--green);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.result p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 35px 20px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-footer strong {
-  color: var(--green);
-}
-
-@media(max-width: 600px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 60px 17px;
-  }
-
-  .search button {
-    padding: 0 14px;
-  }
-}
-</style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">WIKI <span>MC</span></div>
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#categorias">Categorías</a>
-    <a href="#buscar">Buscar</a>
-    <a href="#historia">Historia</a>
-  </nav>
-</header>
+  <!-- ENCABEZADO -->
 
-<section class="hero" id="inicio">
-  <h1>Descubrí todo <span>Minecraft</span></h1>
-  <p>
-    La enciclopedia para aprender, investigar y dominar
-    cada rincón de Minecraft.
-  </p>
+  <header>
 
-  <div class="search" id="buscar">
-    <input id="searchInput"
-      type="search"
-      placeholder="Buscá mobs, granjas, redstone, bloques...">
-    <button onclick="searchWiki()">Buscar</button>
-  </div>
-</section>
+    <div class="logo">
+      WIKI <span>MC</span>
+    </div>
 
-<main>
-  <section id="categorias">
-    <h2 class="section-title">Explorá la enciclopedia</h2>
-    <p class="subtitle">
-      Todo lo que necesitás saber sobre Minecraft, organizado por categorías.
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#buscar">Buscar</a>
+    </nav>
+
+  </header>
+
+
+  <!-- PORTADA -->
+
+  <section class="hero" id="inicio">
+
+    <h1>
+      Descubrí todo <span>Minecraft</span>
+    </h1>
+
+    <p>
+      La enciclopedia para aprender, investigar y dominar
+      cada rincón de Minecraft.
     </p>
 
-    <div class="categories">
+    <div class="search" id="buscar">
 
-      <a class="category" href="#resultados" onclick="selectCategory('mobs')">
-        <div class="emoji">🐉</div>
-        <h3>Mobs y criaturas</h3>
-        <p>Comportamientos, vida, drops, generación y características.</p>
-      </a>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Buscá mobs, granjas, redstone, bloques..."
+      >
 
-      <a class="category" href="#resultados" onclick="selectCategory('granjas')">
-        <div class="emoji">⚙️</div>
-        <h3>Granjas</h3>
-        <p>Granjas automáticas, materiales, planos y funcionamiento.</p>
-      </a>
-
-      <a class="category" href="#resultados" onclick="selectCategory('redstone')">
-        <div class="emoji">🔴</div>
-        <h3>Redstone</h3>
-        <p>Circuitos, mecanismos y sistemas desde cero hasta avanzado.</p>
-      </a>
-
-      <a class="category" href="#resultados" onclick="selectCategory('construccion')">
-        <div class="emoji">🏰</div>
-        <h3>Construcción</h3>
-        <p>Casas, castillos, decoración, diseños y técnicas.</p>
-      </a>
-
-      <a class="category" href="#resultados" onclick="selectCategory('bloques')">
-        <div class="emoji">🧱</div>
-        <h3>Bloques y objetos</h3>
-        <p>Materiales, herramientas, minerales, recetas y encantamientos.</p>
-      </a>
-
-      <a class="category" href="#resultados" onclick="selectCategory('versiones')">
-        <div class="emoji">📚</div>
-        <h3>Versiones y actualizaciones</h3>
-        <p>Historia, cambios y novedades de Minecraft.</p>
-      </a>
-
-      <a class="category" href="#resultados" onclick="selectCategory('bugs')">
-        <div class="emoji">🐛</div>
-        <h3>Bugs y glitches</h3>
-        <p>Errores conocidos, versiones afectadas y correcciones.</p>
-      </a>
-
-      <a class="category" href="#resultados" onclick="selectCategory('dimensiones')">
-        <div class="emoji">🌋</div>
-        <h3>Dimensiones</h3>
-        <p>Overworld, Nether, End, biomas y estructuras.</p>
-      </a>
+      <button onclick="searchWiki()">
+        Buscar
+      </button>
 
     </div>
+
   </section>
 
-  <section class="results" id="resultados">
-    <h2 class="section-title">Buscador de Wiki MC</h2>
-    <p class="subtitle" id="message">
-      Elegí una categoría o buscá un tema para comenzar.
-    </p>
-    <div class="result-list" id="resultList"></div>
-  </section>
 
-  <section id="historia" style="margin-top:55px">
-    <h2 class="section-title">La historia de Minecraft</h2>
-    <p class="subtitle">
-      Desde sus primeras versiones hasta las actualizaciones actuales.
-      Próximamente: una cronología completa.
-    </p>
-  </section>
-</main>
+  <!-- CONTENIDO PRINCIPAL -->
 
-<footer>
-  <strong>WIKI MC</strong> · La enciclopedia de Minecraft.<br><br>
-  Proyecto independiente, no oficial de Mojang ni Microsoft.
-</footer>
+  <main>
 
-<script>
-const articles = [
-  {name:"Mobs", category:"mobs", description:"Conocé las criaturas, sus comportamientos y características."},
-  {name:"Granja de hierro", category:"granjas", description:"Aprendé cómo funciona una granja de hierro y sus requisitos."},
-  {name:"Granja de oro", category:"granjas", description:"Conocé los principios de producción de oro."},
-  {name:"Granja de pólvora", category:"granjas", description:"Información sobre los creepers y la producción de pólvora."},
-  {name:"Redstone básica", category:"redstone", description:"Conocé el polvo de redstone, repetidores y comparadores."},
-  {name:"Puertas automáticas", category:"redstone", description:"Introducción a los mecanismos automáticos."},
-  {name:"Construcciones medievales", category:"construccion", description:"Ideas y técnicas para construir castillos y casas."},
-  {name:"Minerales", category:"bloques", description:"Conocé los minerales y su generación."},
-  {name:"Historial de versiones", category:"versiones", description:"La evolución de Minecraft a través de sus versiones."},
-  {name:"Bugs conocidos", category:"bugs", description:"Un futuro catálogo de errores documentados."},
-  {name:"Nether", category:"dimensiones", description:"Descubrí la dimensión Nether."},
-  {name:"End", category:"dimensiones", description:"Información sobre el End y sus estructuras."}
-];
+    <!-- CATEGORÍAS -->
 
-function showArticles(list) {
-  const container = document.getElementById("resultList");
-  container.innerHTML = "";
+    <section id="categorias">
 
-  if (list.length === 0) {
-    container.innerHTML = "<p>No encontramos resultados. Probá con otra búsqueda.</p>";
-    return;
-  }
+      <h2 class="section-title">
+        Explorá la enciclopedia
+      </h2>
 
-  list.forEach(article => {
-    const card = document.createElement("div");
-    card.className = "result";
+      <p class="subtitle">
+        Toda la información de Minecraft organizada por categorías.
+      </p>
 
-    const title = document.createElement("h3");
-    title.textContent = article.name;
+      <div class="categories">
 
-    const description = document.createElement("p");
-    description.textContent = article.description;
+        <a class="category" href="#resultados"
+          onclick="selectCategory('mobs')">
 
-    card.append(title, description);
-    container.appendChild(card);
-  });
-}
+          <div class="emoji">🐉</div>
 
-function searchWiki() {
-  const query = document.getElementById("searchInput").value
-    .toLowerCase().trim();
+          <h3>Mobs y criaturas</h3>
 
-  const filtered = articles.filter(article =>
-    article.name.toLowerCase().includes(query) ||
-    article.description.toLowerCase().includes(query) ||
-    article.category.toLowerCase().includes(query)
-  );
+          <p>
+            Comportamiento, vida, drops, generación y características.
+          </p>
 
-  document.getElementById("message").textContent =
-    query ? "Resultados para: " + query : "Todos los artículos disponibles.";
+        </a>
 
-  showArticles(filtered);
-}
 
-function selectCategory(category) {
-  const filtered = articles.filter(article =>
-    article.category === category
-  );
+        <a class="category" href="#resultados"
+          onclick="selectCategory('granjas')">
 
-  document.getElementById("message").textContent =
-    "Categoría: " + category;
+          <div class="emoji">⚙️</div>
 
-  showArticles(filtered);
-}
+          <h3>Granjas</h3>
 
-document.getElementById("searchInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") searchWiki();
-});
+          <p>
+            Diseños, materiales, funcionamiento y producción.
+          </p>
 
-showArticles(articles);
-</script>
+        </a>
+
+
+        <a class="category" href="#resultados"
+          onclick="selectCategory('redstone')">
+
+          <div class="emoji">🔴</div>
+
+          <h3>Redstone</h3>
+
+          <p>
+            Circuitos, mecanismos, señales y sistemas avanzados.
+          </p>
+
+        </a>
+
+
+        <a class="category" href="#resultados"
+          onclick="selectCategory('construccion')">
+
+          <div class="emoji">🏰</div>
+
+          <h3>Construcción</h3>
+
+          <p>
+            Casas, castillos, diseños, planos y decoración.
+          </p>
+
+        </a>
+
+
+        <a class="category" href="#resultados"
+          onclick="selectCategory('bloques')">
+
+          <div class="emoji">🧱</div>
+
+          <h3>Bloques y objetos</h3>
+
+          <p>
+            Materiales, herramientas, minerales y fabricación.
+          </p>
+
+        </a>
+
+
+        <a class="category" href="#resultados"
+          onclick="selectCategory('dimensiones')">
+
+          <div class="emoji">🌋</div>
+
+          <h3>Dimensiones</h3>
+
+          <p>
+            Overworld, Nether, End y sus características.
+          </p>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- BUSCADOR -->
+
+    <section class="results" id="resultados">
+
+      <h2 class="section-title">
+        Buscador de Wiki MC
+      </h2>
+
+      <p class="subtitle" id="message">
+        Elegí una categoría o buscá un tema para comenzar.
+      </p>
+
+      <div class="result-list" id="resultList"></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer>
+
+    <strong>WIKI MC</strong>
+    · La enciclopedia de Minecraft.
+
+    <br><br>
+
+    Proyecto independiente, no oficial de Mojang ni Microsoft.
+
+  </footer>
+
+
+  <!-- BASE DE DATOS DE ARTÍCULOS -->
+
+  <script src="datos/articulos.js"></script>
+
+  <!-- MOTOR DE BÚSQUEDA -->
+
+  <script src="js/app.js"></script>
 
 </body>
+
 </html>
