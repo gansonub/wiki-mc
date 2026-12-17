@@ -1,280 +1,168 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101810">
-
-  <title>Wiki MC | La enciclopedia de Minecraft</title>
-
-  <!-- DISEÑO -->
+  <meta name="theme-color" content="#0e1116">
+  <title>Wiki MC — Enciclopedia Técnica y General de Minecraft</title>
   <link rel="stylesheet" href="css/estilos.css">
-
 </head>
-
 <body>
 
-  <!-- ENCABEZADO -->
-
-  <header>
-
-    <div class="logo">
-      WIKI <span>MC</span>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">MC</span>
+      <div>
+        <div class="brand-name">WIKI <span>MC</span></div>
+        <div class="brand-sub">Vanilla · Técnico · Redstone · Versiones</div>
+      </div>
     </div>
 
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#categorias">Categorías</a>
-      <a href="#buscar">Buscar</a>
+    <nav class="nav">
+      <a href="#explorar">Categorías</a>
+      <a href="#resultados">Artículos</a>
+      <a href="#versiones">Versiones y Bugs</a>
+      <a href="#redstone-lab">Redstone 3D</a>
     </nav>
-
   </header>
 
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">BASE DE CONOCIMIENTO DE MINECRAFT</p>
+      <h1>Todo sobre <span>Minecraft</span>, organizado por versión</h1>
+      <p class="hero-desc">
+        Buscá mobs, mecánicas técnicas, granjas, construcción, redstone, cambios de actualización y bugs según la edición y versión que estés jugando.
+      </p>
 
-  <!-- PORTADA -->
-
-  <section class="hero" id="inicio">
-
-    <h1>
-      Descubrí todo <span>Minecraft</span>
-    </h1>
-
-    <p>
-      La enciclopedia para aprender, investigar y dominar
-      cada rincón de Minecraft.
-    </p>
-
-    <div class="search" id="buscar">
-
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Buscá mobs, granjas, redstone, bloques..."
-      >
-
-      <button onclick="searchWiki()">
-        Buscar
-      </button>
-
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar mob, bloque, granja, redstone o bug..."
+          autocomplete="off"
+        >
+        <select id="editionFilter" aria-label="Filtrar por edición">
+          <option value="todas">Java y Bedrock</option>
+          <option value="java">Java Edition</option>
+          <option value="bedrock">Bedrock Edition</option>
+        </select>
+        <select id="versionFilter" aria-label="Filtrar por versión">
+          <option value="todas">Todas las versiones</option>
+          <option value="1.21">1.21.x</option>
+          <option value="1.20">1.20.x</option>
+          <option value="1.12.2">1.12.2</option>
+          <option value="legacy">Versiones antiguas</option>
+        </select>
+        <button type="button" onclick="searchWiki()">Buscar</button>
+      </div>
     </div>
-
   </section>
 
+  <main class="container">
 
-  <!-- CONTENIDO PRINCIPAL -->
-
-  <main>
-
-    <!-- CATEGORÍAS -->
-
-    <section id="categorias">
-
-      <h2 class="section-title">
-        Explorá la enciclopedia
-      </h2>
-
-      <p class="subtitle">
-        Toda la información de Minecraft organizada por categorías.
-      </p>
-
-      <div class="categories">
-
-        <a class="category" href="#resultados"
-          onclick="selectCategory('mobs')">
-
-          <div class="emoji">🐉</div>
-
-          <h3>Mobs y criaturas</h3>
-
-          <p>
-            Comportamiento, vida, drops, generación y características.
-          </p>
-
-        </a>
-
-
-        <a class="category" href="#resultados"
-          onclick="selectCategory('granjas')">
-
-          <div class="emoji">⚙️</div>
-
-          <h3>Granjas</h3>
-
-          <p>
-            Diseños, materiales, funcionamiento y producción.
-          </p>
-
-        </a>
-
-
-        <a class="category" href="#resultados"
-          onclick="selectCategory('redstone')">
-
-          <div class="emoji">🔴</div>
-
-          <h3>Redstone</h3>
-
-          <p>
-            Circuitos, mecanismos, señales y sistemas avanzados.
-          </p>
-
-        </a>
-
-
-        <a class="category" href="#resultados"
-          onclick="selectCategory('construccion')">
-
-          <div class="emoji">🏰</div>
-
-          <h3>Construcción</h3>
-
-          <p>
-            Casas, castillos, diseños, planos y decoración.
-          </p>
-
-        </a>
-
-
-        <a class="category" href="#resultados"
-          onclick="selectCategory('bloques')">
-
-          <div class="emoji">🧱</div>
-
-          <h3>Bloques y objetos</h3>
-
-          <p>
-            Materiales, herramientas, minerales y fabricación.
-          </p>
-
-        </a>
-
-
-        <a class="category" href="#resultados"
-          onclick="selectCategory('dimensiones')">
-
-          <div class="emoji">🌋</div>
-
-          <h3>Dimensiones</h3>
-
-          <p>
-            Overworld, Nether, End y sus características.
-          </p>
-
-        </a>
-
+    <section id="explorar" class="block">
+      <div class="block-head">
+        <h2>Secciones principales</h2>
+        <p>Elegí una categoría para filtrar los artículos.</p>
       </div>
 
+      <div class="cat-grid">
+        <button type="button" class="cat-card" onclick="selectCategory('mobs')">
+          <span class="cat-tag redstone">VANILLA + TÉCNICO</span>
+          <h3>Mobs y criaturas</h3>
+          <p>Estadísticas, spawns, drops, mecánicas técnicas, granjas y bugs asociados.</p>
+        </button>
+
+        <button type="button" class="cat-card" onclick="selectCategory('bloques')">
+          <span class="cat-tag">OBJETOS Y BLOQUES</span>
+          <h3>Bloques y objetos</h3>
+          <p>Crafteos, propiedades, herramientas, alquimia, generación y comportamientos.</p>
+        </button>
+
+        <button type="button" class="cat-card" onclick="selectCategory('construccion')">
+          <span class="cat-tag">DISEÑO</span>
+          <h3>Construcción y decoración</h3>
+          <p>Paletas, profundidad, estilos actuales y clásicos, interiores y planificación.</p>
+        </button>
+
+        <button type="button" class="cat-card" onclick="selectCategory('redstone')">
+          <span class="cat-tag redstone">CIRCUITOS</span>
+          <h3>Redstone y mecanismos</h3>
+          <p>Componentes, lógica, ejemplos prácticos, ticks y enlace al visor 3D.</p>
+        </button>
+
+        <button type="button" class="cat-card" onclick="selectCategory('granjas')">
+          <span class="cat-tag">AUTOMATIZACIÓN</span>
+          <h3>Granjas</h3>
+          <p>Sistemas automáticos, requisitos, rendimiento y diferencias entre ediciones.</p>
+        </button>
+
+        <button type="button" class="cat-card" onclick="selectCategory('dimensiones')">
+          <span class="cat-tag">MUNDOS</span>
+          <h3>Dimensiones</h3>
+          <p>Overworld, Nether y End: biomas, estructuras, portales y recursos.</p>
+        </button>
+      </div>
     </section>
 
+    <section id="resultados" class="block">
+      <div class="block-head">
+        <h2>Resultados</h2>
+        <p id="message">Mostrando artículos disponibles.</p>
+      </div>
+      <div id="resultList" class="cards-grid"></div>
+    </section>
 
-    <!-- BUSCADOR -->
+    <section id="versiones" class="block">
+      <div class="block-head">
+        <h2>Versiones, cambios y bugs</h2>
+        <p>Explorá etapas de Java y Bedrock, el catálogo oficial y los registros por versión.</p>
+      </div>
 
-    <section class="results" id="resultados">
+      <div id="versionesJava" class="cards-grid"></div>
 
-      <h2 class="section-title">
-        Buscador de Wiki MC
-      </h2>
+      <h3 class="sub-heading">Catálogo oficial de versiones Java</h3>
+      <p class="muted" id="javaManifestStatus">Preparando catálogo...</p>
+      <div id="javaManifestList" class="cards-grid compact"></div>
 
-      <p class="subtitle" id="message">
-        Elegí una categoría o buscá un tema para comenzar.
-      </p>
+      <h3 class="sub-heading">Bedrock Edition</h3>
+      <div id="versionesBedrock" class="cards-grid"></div>
 
-      <div class="result-list" id="resultList"></div>
+      <h3 class="sub-heading">Pocket Edition Alpha</h3>
+      <div id="listaPocketAlpha" class="cards-grid compact"></div>
+    </section>
 
+    <section id="redstone-lab" class="block lab-banner">
+      <div>
+        <span class="cat-tag redstone">PRÓXIMO MÓDULO</span>
+        <h2>Simulador 3D de Redstone y Free Cam</h2>
+        <p>
+          Espacio reservado para probar circuitos en 3D, inspeccionar señales y moverte con cámara libre.
+        </p>
+      </div>
     </section>
 
   </main>
 
+  <!-- MODAL PARA LEER ARTÍCULO COMPLETO -->
+  <div id="articleModal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitle">Título</h3>
+        <button type="button" class="modal-close" onclick="closeArticleModal()">✕</button>
+      </div>
+      <div id="modalMeta" class="modal-meta"></div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
 
-<!-- ================================= -->
-<!-- HISTORIAL DE VERSIONES DE MINECRAFT -->
-<!-- ================================= -->
-
-<section id="historia" class="results">
-
-  <h2 class="section-title">
-    Historia completa de Minecraft
-  </h2>
-
-  <p class="subtitle">
-    Explorá la evolución de Minecraft desde sus primeros prototipos.
-  </p>
-
-  <!-- JAVA EDITION -->
-
-  <h2 class="section-title">
-    Java Edition
-  </h2>
-
-  <p class="subtitle">
-    Pre-Classic, Classic, Indev, Infdev, Alpha, Beta,
-    versiones oficiales y snapshots.
-  </p>
-
-  <div id="versionesJava" class="result-list"></div>
-
-  <h2 class="section-title" style="margin-top:40px">
-    Catálogo oficial de versiones Java
-  </h2>
-
-  <p class="subtitle" id="javaManifestStatus">
-    Preparando catálogo...
-  </p>
-
-  <div id="javaManifestList" class="result-list"></div>
-
-  <!-- BEDROCK EDITION -->
-
-  <h2 class="section-title" style="margin-top:40px">
-    Bedrock Edition
-  </h2>
-
-  <p class="subtitle">
-    Desde Pocket Edition Alpha hasta Bedrock Edition.
-  </p>
-
-  <div id="versionesBedrock" class="result-list"></div>
-
-  <!-- POCKET EDITION ALPHA -->
-
-  <h2 class="section-title" style="margin-top:40px">
-    Versiones de Pocket Edition Alpha
-  </h2>
-
-  <p class="subtitle">
-    Primeras versiones individuales documentadas.
-  </p>
-
-  <div id="listaPocketAlpha" class="result-list"></div>
-
-</section>
-
-  <!-- PIE DE PÁGINA -->
-
-  <footer>
-
-    <strong>WIKI MC</strong>
-    · La enciclopedia de Minecraft.
-
-    <br><br>
-
-    Proyecto independiente, no oficial de Mojang ni Microsoft.
-
+  <footer class="footer">
+    <strong>WIKI MC</strong> · Proyecto independiente. No afiliado a Mojang AB ni Microsoft.
   </footer>
 
-
-  <!-- BASE DE DATOS DE ARTÍCULOS -->
-
   <script src="datos/articulos.js"></script>
-
-  <!-- MOTOR DE BÚSQUEDA -->
-
-<script src="datos/articulos.js"></script>
-<script src="js/app.js"></script>
-<script src="datos/versiones.js"></script>
-<script src="js/versiones.js"></script>
-
+  <script src="datos/versiones.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/versiones.js"></script>
 </body>
-
 </html>
