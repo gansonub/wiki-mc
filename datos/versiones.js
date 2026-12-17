@@ -1,295 +1,192 @@
-
 "use strict";
 
-// ============================================
-// WIKI MC - HISTORIAL DE VERSIONES
-// ============================================
-
-window.WIKI_MC_VERSIONES = {
-
-  // ==========================================
-  // JAVA EDITION
-  // ==========================================
-
-  java: [
-
+const DETALLE_POR_VERSION = {
+  "1.8.9": [
     {
-      id: "pre-classic",
-      nombre: "Pre-Classic",
-      periodo: "10/11 al 16 de mayo de 2009",
-      fechaInicio: "2009-05-10",
-      fechaFin: "2009-05-16",
-      descripcion: "Primeros prototipos de Minecraft, conocidos también como Cave Game.",
-      tipo: "historica"
+      rama: "Release (1.8.9)",
+      resumen: "Última versión clásica del combate pre-1.9, muy usada en PvP, minigames y servidores.",
+      bugs: "Hitboxes de entidades en movimiento, sincronización de bloques y bugs clásicos de redstone/pistones."
     },
-
     {
-      id: "classic",
-      nombre: "Classic",
-      periodo: "16 de mayo al 10 de noviembre de 2009",
-      fechaInicio: "2009-05-16",
-      fechaFin: "2009-11-10",
-      descripcion: "Primera etapa pública de Minecraft, centrada en construir y destruir bloques.",
-      tipo: "historica"
+      rama: "Alpha / Snapshots 1.8",
+      resumen: "Etapa de desarrollo (Bountiful Update): guardianes, templos oceánicos, conejos, banners y modos de juego.",
+      bugs: "Inestabilidad de rendimiento al generar estructuras acuáticas y fallos en entidades nuevas."
     },
-
     {
-      id: "indev",
-      nombre: "Indev",
-      periodo: "23 de diciembre de 2009 al 23 de febrero de 2010",
-      fechaInicio: "2009-12-23",
-      fechaFin: "2010-02-23",
-      descripcion: "Etapa de desarrollo que incorporó más elementos de supervivencia, inventario y fabricación.",
-      tipo: "historica"
-    },
-
-    {
-      id: "infdev",
-      nombre: "Infdev",
-      periodo: "27 de febrero al 30 de junio de 2010",
-      fechaInicio: "2010-02-27",
-      fechaFin: "2010-06-30",
-      descripcion: "Etapa centrada en los mundos de generación infinita.",
-      tipo: "historica"
-    },
-
-    {
-      id: "alpha",
-      nombre: "Alpha",
-      periodo: "30 de junio al 3 de diciembre de 2010",
-      fechaInicio: "2010-06-30",
-      fechaFin: "2010-12-03",
-      descripcion: "Etapa que amplió la supervivencia, el contenido y las funciones multijugador.",
-      tipo: "historica"
-    },
-
-    {
-      id: "beta",
-      nombre: "Beta",
-      periodo: "20 de diciembre de 2010 al 11 de noviembre de 2011",
-      fechaInicio: "2010-12-20",
-      fechaFin: "2011-11-11",
-      descripcion: "Etapa previa al lanzamiento oficial, con importantes cambios y nuevas funciones.",
-      tipo: "historica"
-    },
-
-    {
-      id: "release",
-      nombre: "Lanzamiento oficial",
-      periodo: "Desde el 18 de noviembre de 2011",
-      fechaInicio: "2011-11-18",
-      fechaFin: null,
-      descripcion: "Comienza con Minecraft 1.0.0. Incluye todas las actualizaciones oficiales posteriores.",
-      tipo: "oficial"
-    },
-
-    {
-      id: "development",
-      nombre: "Versiones de desarrollo",
-      periodo: "Desde septiembre de 2011",
-      fechaInicio: "2011-09-09",
-      fechaFin: null,
-      descripcion: "Incluye snapshots, pre-releases, release candidates y otras compilaciones de prueba.",
-      tipo: "desarrollo"
+      rama: "Beta / Pre-releases 1.8",
+      resumen: "Compilaciones finales previas al lanzamiento estable de la rama 1.8.",
+      bugs: "Pequeños errores de renderizado en partículas y ajustes en servidores multijugador."
     }
-
   ],
-
-  // ==========================================
-  // BEDROCK EDITION
-  // ==========================================
-
-  bedrock: [
-
+  "1.12": [
     {
-      id: "pocket-alpha",
-      nombre: "Pocket Edition Alpha",
-      periodo: "16 de agosto de 2011 a noviembre de 2016",
-      fechaInicio: "2011-08-16",
-      fechaFin: "2016-11-18",
-      descripcion: "Primera gran etapa de desarrollo de Minecraft para dispositivos móviles.",
-      tipo: "historica"
+      rama: "Release (1.12.2)",
+      resumen: "Última versión oficial de la rama 1.12 (World of Color).",
+      bugs: "Corrección de fugas de memoria y problemas de red respecto a 1.12; persisten bugs clásicos de chunks y pistones."
     },
-
     {
-      id: "pocket-release",
-      nombre: "Pocket Edition",
-      periodo: "19 de diciembre de 2016 a septiembre de 2017",
-      fechaInicio: "2016-12-19",
-      fechaFin: "2017-09-20",
-      descripcion: "Etapa de lanzamiento de Pocket Edition antes de la transición a Bedrock.",
-      tipo: "oficial"
+      rama: "Alpha / Snapshots 1.12",
+      resumen: "Compilaciones previas donde se probaron terracota vidriada, concreto, recetas y progreso (advancements).",
+      bugs: "Duplicaciones tempranas, fallos en el sistema de recetas y crashes al cargar mundos de pruebas."
     },
-
     {
-      id: "windows-10",
-      nombre: "Windows 10 Edition",
-      periodo: "2015 a septiembre de 2017",
-      fechaInicio: "2015-07-29",
-      fechaFin: "2017-09-20",
-      descripcion: "Rama de la edición multiplataforma para Windows 10.",
-      tipo: "historica"
-    },
-
-    {
-      id: "bedrock",
-      nombre: "Bedrock Edition",
-      periodo: "Desde el 20 de septiembre de 2017",
-      fechaInicio: "2017-09-20",
-      fechaFin: null,
-      descripcion: "Edición multiplataforma para Windows, consolas y dispositivos móviles.",
-      tipo: "oficial"
-    },
-
-    {
-      id: "bedrock-development",
-      nombre: "Beta y Preview",
-      periodo: "Desde noviembre de 2013",
-      fechaInicio: "2013-11-22",
-      fechaFin: null,
-      descripcion: "Versiones de prueba de Pocket Edition, Windows 10 Edition y Bedrock.",
-      tipo: "desarrollo"
+      rama: "Beta / Pre-releases 1.12",
+      resumen: "Versiones de ajuste final antes del lanzamiento estable de 1.12.",
+      bugs: "Pequeños errores visuales en logros/avances y ajustes de rendimiento en servidores."
     }
-
   ],
-
-  // ==========================================
-  // VERSIONES INDIVIDUALES DE POCKET ALPHA
-  // ==========================================
-
-  pocketAlpha: [
-
-    "0.1.0",
-    "0.1.1",
-    "0.1.2",
-    "0.1.3",
-
-    "0.2.0",
-    "0.2.1",
-    "0.2.2",
-
-    "0.3.0",
-    "0.3.2",
-    "0.3.3",
-
-    "0.4.0",
-    "0.5.0",
-
-    "0.6.0",
-    "0.6.1",
-    "0.6.2",
-
-    "0.7.0",
-    "0.7.1",
-    "0.7.2",
-    "0.7.3",
-    "0.7.4",
-    "0.7.5",
-    "0.7.6",
-
-    "0.8.0",
-    "0.8.1",
-    "0.8.2",
-
-    "0.9.0",
-    "0.9.1",
-    "0.9.2",
-    "0.9.3",
-    "0.9.4",
-    "0.9.5",
-
-    "0.10.0",
-    "0.10.1",
-    "0.10.2",
-    "0.10.3",
-    "0.10.4",
-    "0.10.5",
-
-    "0.11.0",
-    "0.11.1",
-    "0.11.2",
-
-    "0.12.1",
-    "0.12.2",
-    "0.12.3",
-
-    "0.13.0",
-    "0.13.1",
-    "0.13.2",
-
-    "0.14.0",
-    "0.14.1",
-    "0.14.2",
-    "0.14.3",
-
-    "0.15.0",
-    "0.15.1",
-    "0.15.2",
-    "0.15.3",
-    "0.15.4",
-    "0.15.6",
-    "0.15.7",
-    "0.15.8",
-    "0.15.9",
-    "0.15.10",
-
-    "0.16.0",
-    "0.16.1",
-    "0.16.2"
-
-  ],
-
-  // ==========================================
-  // CATÁLOGO AUTOMÁTICO JAVA
-  // ==========================================
-
-  catalogoJava: {
-    url: "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
-    tipos: [
-      "release",
-      "snapshot",
-      "old_alpha",
-      "old_beta"
-    ],
-    descripcion: "Manifiesto de versiones publicado para el lanzador de Minecraft Java."
-  },
-
-  // ==========================================
-  // FUENTES PARA COMPLETAR LOS HISTORIALES
-  // ==========================================
-
-  fuentes: [
-
+  "1.16.5": [
     {
-      nombre: "Historial general de Minecraft",
-      url: "https://minecraft.wiki/w/Version_history"
+      rama: "Release (1.16.5)",
+      resumen: "Versión estable de la Nether Update: piglins, bastiones, biomas del Nether y netherita.",
+      bugs: "Revisar comportamientos de entidades en portales, chunk loading y mecánicas técnicas específicas de 1.16."
     },
-
     {
-      nombre: "Historial de Java Edition",
-      url: "https://minecraft.wiki/w/Java_Edition_version_history"
+      rama: "Alpha / Snapshots 1.16",
+      resumen: "Pruebas tempranas de la renovación del Nether y nuevas mecánicas de comercio con piglins.",
+      bugs: "Desbalances en generación de estructuras, bugs de iluminación y fallos en mundos previos."
     },
-
     {
-      nombre: "Desarrollo de Java Edition",
-      url: "https://minecraft.wiki/w/Java_Edition_version_history/Development_versions"
-    },
-
-    {
-      nombre: "Historial de Bedrock Edition",
-      url: "https://minecraft.wiki/w/Bedrock_Edition_version_history"
-    },
-
-    {
-      nombre: "Pocket Edition Alpha",
-      url: "https://minecraft.wiki/w/Pocket_Edition_Alpha"
-    },
-
-    {
-      nombre: "Cronología de lanzamientos Bedrock",
-      url: "https://minecraft.wiki/w/Bedrock_Edition_release_timeline"
+      rama: "Beta / Pre-releases 1.16",
+      resumen: "Ajustes finales de estabilidad y rendimiento antes del cierre de la rama 1.16.",
+      bugs: "Correcciones menores en IA de mobs y sincronización de bloques."
     }
-
+  ],
+  "1.20": [
+    {
+      rama: "Release (1.20.4)",
+      resumen: "Trails & Tales: arqueología, camellos, bambú, cerezos y plantillas de armadura.",
+      bugs: "Revisar bugs específicos de bloques colgantes, sculk y sincronización en multijugador."
+    },
+    {
+      rama: "Snapshot / Preview 1.20",
+      resumen: "Pruebas experimentales y snapshots de desarrollo.",
+      bugs: "Cambios repentinos en generación de estructuras y posibles corrupciones de mundos de prueba."
+    }
+  ],
+  "1.21": [
+    {
+      rama: "Release (1.21.x)",
+      resumen: "Tricky Trials: cámaras de pruebas, brisa, maza, fabricador (crafter) y autopistas de cobre.",
+      bugs: "Comportamientos de trial spawners, redstone con crafter y diferencias Java/Bedrock."
+    },
+    {
+      rama: "Snapshot / Preview 1.21",
+      resumen: "Versiones de desarrollo y pruebas técnicas.",
+      bugs: "Ajustes de balance y correcciones continuas de errores reportados por la comunidad."
+    }
   ]
-
 };
+
+window.renderizarSelectorVersiones = function () {
+  const box = document.getElementById("versionSubmenu");
+  if (!box) return;
+
+  const versionesDisponibles = Object.keys(DETALLE_POR_VERSION);
+
+  box.innerHTML = `
+    <h3>Elegí una versión</h3>
+    <p class="muted">Tocá una versión para ver Release, Alpha/Snapshots, Beta/Pre-releases y bugs.</p>
+    <div id="versionButtons" class="cards-grid compact" style="margin-top:12px;"></div>
+    <div id="versionBranches" style="margin-top:18px;"></div>
+  `;
+
+  const btnContainer = document.getElementById("versionButtons");
+  versionesDisponibles.forEach((ver) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-card";
+    btn.innerHTML = `<span class="cat-tag">VERSIÓN</span><h3>${ver}</h3><p>Ver Release, Alpha, Beta y bugs</p>`;
+    btn.addEventListener("click", () => mostrarRamasVersion(ver));
+    btnContainer.appendChild(btn);
+  });
+
+  mostrarRamasVersion("1.12");
+};
+
+function mostrarRamasVersion(version) {
+  const target = document.getElementById("versionBranches");
+  if (!target) return;
+
+  const ramas = DETALLE_POR_VERSION[version] || [];
+  target.innerHTML = `<h4>Variantes y bugs de ${version}</h4><div class="cards-grid"></div>`;
+  const grid = target.querySelector(".cards-grid");
+
+  ramas.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "result";
+    card.innerHTML = `
+      <h3>${item.rama}</h3>
+      <p style="margin-bottom:8px;">${item.resumen}</p>
+      <p><strong>Bugs conocidos:</strong> ${item.bugs}</p>
+    `;
+    card.addEventListener("click", () => {
+      if (typeof abrirModalArticulo === "function") {
+        abrirModalArticulo({
+          titulo: `${version} — ${item.rama}`,
+          categoria: "versiones",
+          ediciones: ["java", "bedrock"],
+          contenido: [
+            { titulo: "Resumen", texto: item.resumen },
+            { titulo: "Bugs y errores", texto: item.bugs }
+          ]
+        });
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const data = window.WIKI_MC_VERSIONES;
+  if (!data) return;
+
+  const pintarLista = (id, items, mapper) => {
+    const el = document.getElementById(id);
+    if (!el || !Array.isArray(items)) return;
+    el.innerHTML = "";
+    items.forEach((raw) => {
+      const info = mapper(raw);
+      const card = document.createElement("article");
+      card.className = "result";
+      card.innerHTML = `<h4>${info.titulo}</h4><p>${info.desc}</p>`;
+      el.appendChild(card);
+    });
+  };
+
+  pintarLista("versionesJava", data.java, (v) => ({
+    titulo: v.nombre,
+    desc: `${v.periodo} — ${v.descripcion}`
+  }));
+
+  pintarLista("versionesBedrock", data.bedrock, (v) => ({
+    titulo: v.nombre,
+    desc: `${v.periodo} — ${v.descripcion}`
+  }));
+
+  pintarLista("listaPocketAlpha", data.pocketAlpha, (v) => ({
+    titulo: `Pocket Alpha ${v}`,
+    desc: "Versión histórica de Pocket Edition Alpha"
+  }));
+
+  const statusEl = document.getElementById("javaManifestStatus");
+  const manifestList = document.getElementById("javaManifestList");
+  if (statusEl && manifestList && data.catalogoJava && data.catalogoJava.url) {
+    fetch(data.catalogoJava.url)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+      .then((json) => {
+        const ultimas = (json.versions || []).slice(0, 12);
+        statusEl.textContent = `Mostrando las últimas ${ultimas.length} versiones del catálogo oficial de Mojang.`;
+        manifestList.innerHTML = "";
+        ultimas.forEach((v) => {
+          const card = document.createElement("article");
+          card.className = "result";
+          card.innerHTML = `<h4>${v.id}</h4><p>Tipo: ${v.type}</p>`;
+          manifestList.appendChild(card);
+        });
+      })
+      .catch(() => {
+        statusEl.textContent = "No se pudo cargar el catálogo remoto en este momento.";
+      });
+  }
+});
